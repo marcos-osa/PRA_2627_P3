@@ -1,3 +1,4 @@
+#ifndef HASHTABLE_H
 #define HASHTABLE_H
 
 #include <ostream>
@@ -6,7 +7,7 @@
 #include "Dict.h"
 #include "TableEntry.h"
 
-#include "../PRA_2627_P1/ListLinked.h"
+#include "../../PRA_2627_P1/PRA_2627_P1/ListLinked.h"
 
 template <typename V>
 class HashTable: public Dict<V> {
@@ -42,7 +43,7 @@ class HashTable: public Dict<V> {
         void insert(std::string key, V value) override {
             int b = h(key);
             if (table[b].search(TableEntry<V>(key)) != -1) {
-                throw std::runtime_error("Key '" + key + "' already exists");
+                throw std::runtime_error("Key '" + key + "' already exists!");
             }
             table[b].prepend(TableEntry<V>(key, value));
             n++;
@@ -52,7 +53,7 @@ class HashTable: public Dict<V> {
             int b = h(key);
             int pos = table[b].search(TableEntry<V>(key));
             if (pos == -1) {
-                throw std::runtime_error("Key '" + key + "' not found");
+                throw std::runtime_error("Key '" + key + "' not found!");
             }
             return table[b].get(pos).value;
         }
@@ -61,7 +62,7 @@ class HashTable: public Dict<V> {
             int b = h(key);
             int pos = table[b].search(TableEntry<V>(key));
             if (pos == -1) {
-                throw std::runtime_error("Key '" + key + "' not found");
+                throw std::runtime_error("Key '" + key + "' not found!");
             }
             V value = table[b].remove(pos).value;
             n--;

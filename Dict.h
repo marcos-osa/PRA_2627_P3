@@ -7,7 +7,7 @@ class Dict {
     public:
 	virtual ~Dict() {}
 	
-	virtual void inset(std::string key, V value) = 0;
+	virtual void insert(std::string key, V value) = 0;
 	
 	virtual V search(std::string key) = 0;
 
